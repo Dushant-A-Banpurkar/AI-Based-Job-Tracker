@@ -20,6 +20,13 @@ async function checkReady(baseUrl: string): Promise<boolean> {
       cache: "no-store",
       signal: controller.signal,
     });
+    if (response.status === 404) {
+      const fallbackResponse = await fetch(baseUrl, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      return fallbackResponse.ok;
+    }
     return response.ok;
   } catch {
     return false;

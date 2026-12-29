@@ -142,6 +142,11 @@ All API routes are mounted beneath the configured backend origin.
 
 The application follows a decoupled client-server architecture with **frontend-driven backend failover**, **in-memory PDF text extraction**, **dual-LLM fallback** for resume evaluation, and **MongoDB + Redis** persistence.
 
+![AI-Based Job Tracker High-Level System Architecture](docs/images/system-architecture.jpg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 flowchart TB
     User["User Browser"]
@@ -198,6 +203,8 @@ flowchart TB
     AnalysisRoute -.->|"2. Fallback on error"| Gemini
 ```
 
+</details>
+
 ### 2. Core Component Responsibilities
 
 | Layer | Component / File | Responsibility |
@@ -242,6 +249,11 @@ sequenceDiagram
 
 #### B. Resume Upload & Dual-LLM Analysis Flow
 
+![Resume Upload & Dual-LLM Analysis Pipeline](docs/images/resume-analysis-pipeline.jpg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 sequenceDiagram
     actor U as User
@@ -275,7 +287,14 @@ sequenceDiagram
     BE-->>FE: 200 OK (saved Analysis document)
 ```
 
+</details>
+
 ### 4. Data Model (ER Diagram)
+
+![MongoDB Data Model ER Diagram](docs/images/data-model-erd.jpg)
+
+<details>
+<summary>View Mermaid source</summary>
 
 ```mermaid
 erDiagram
@@ -346,6 +365,8 @@ erDiagram
         date updatedAt
     }
 ```
+
+</details>
 
 - `scoreBreakdown` (embedded, no `_id`): `technicalSkills`, `projectRelevance`, `experienceRelevance`, `achievements`, `formatAndATS` (each `0–100`).
 - `suggestions[]` (embedded, no `_id`): `category`, `problem`, `before`, `after`, `reason`.
